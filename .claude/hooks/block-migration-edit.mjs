@@ -1,32 +1,46 @@
 // owner: @mmelnyk-spd · why: applied migrations are immutable; editing them corrupts databases · review-by: 2027-05-25
 
-import { readFileSync } from "node:fs";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve, relative, sep } from "node:path";
 
-const MIGRATIONS_DIR = join(process.cwd(), "db", "migrations");
+const projectDir =
+  process.env.CLAUDE_PROJECT_DIR || process.cwd();
+const migrationsDir = resolve(projectDir, "db", "migrations");
 
-// Read tool input from stdin (Claude Code sends JSON payload)
-const input = JSON.parse(readFileSync("/dev/stdin", "utf8"));
-const filePath = input.tool_input?.file_path ?? input.tool_input?.command ?? "";
+const input = JSON.parse(readFileSync(0, "utf8"));
+const rawPath = input.tool_input?.file_path ?? "";
 
-// Get list of existing migration files
-let existingMigrations = [];
-try {
-  existingMigrations = readdirSync(MIGRATIONS_DIR)
-    .filter((f) => f.endsWith(".sql"))
-    .map((f) => `db/migrations/${f}`);
-} catch {
-  // migrations dir might not exist yet — nothing to protect
+if (!rawPath) {
   process.exit(0);
 }
 
-// Check if the tool is trying to edit/write an existing migration
-const normalizedPath = filePath.replace(/^\.\//, "");
-if (existingMigrations.some((m) => normalizedPath.endsWith(m) || normalizedPath === m)) {
+const absPath = resolve(projectDir, rawPath);
+const rel = relative(migrationsDir, absPath);
+
+const isInsideMigrationsDir =
+  rel !== "" && !rel.startsWith("..") && !rel.includes(`..${sep}`);
+
+if (!isInsideMigrationsDir || !absPath.toLowerCase().endsWith(".sql")) {
+  process.exit(0);
+}
+
+let existing;
+try {
+  existing = new Set(
+    readdirSync(migrationsDir)
+      .filter((f) => f.endsWith(".sql"))
+      .map((f) => f.toLowerCase()),
+  );
+} catch {
+  process.exit(0);
+}
+
+const filename = rel.split(sep).pop().toLowerCase();
+
+if (existing.has(filename)) {
   process.stderr.write(
-    `BLOCKED: Cannot edit existing migration "${normalizedPath}". ` +
-    `Applied migrations are immutable. Create a new migration file instead.\n`
+    `BLOCKED: Cannot edit applied migration "${rawPath}". ` +
+      `Applied migrations are immutable. Create a new migration file instead.\n`,
   );
   process.exit(2);
 }
