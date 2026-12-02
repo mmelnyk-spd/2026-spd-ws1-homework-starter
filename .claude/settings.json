@@ -4,20 +4,27 @@
       "Bash(rm -rf *)",
       "Bash(git push --force*)",
       "Bash(git reset --hard*)",
-      "Bash(DROP TABLE*)",
-      "Bash(DROP DATABASE*)"
+      "Bash(*>*db/migrations/*)",
+      "Bash(*>>*db/migrations/*)",
+      "Bash(sed -i*db/migrations/*)",
+      "Bash(mv *db/migrations/*)",
+      "Bash(cp *db/migrations/*)",
+      "Bash(npm run db:reset*)"
     ],
     "ask": [
       "Bash(git push*)",
       "Bash(npm publish*)",
       "Bash(npx*)",
-      "Bash(git checkout main*)"
+      "Bash(git checkout main*)",
+      "Read(.env*)",
+      "Edit(db/migrations/*)",
+      "Write(db/migrations/*)"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
             "type": "command",
