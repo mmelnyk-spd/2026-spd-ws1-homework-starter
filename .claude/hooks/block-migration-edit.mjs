@@ -15,12 +15,14 @@ if (!rawPath) {
 }
 
 const absPath = resolve(projectDir, rawPath);
-const rel = relative(migrationsDir, absPath);
+const absLower = absPath.toLowerCase();
+const migLower = migrationsDir.toLowerCase();
+const rel = relative(migLower, absLower);
 
 const isInsideMigrationsDir =
   rel !== "" && !rel.startsWith("..") && !rel.includes(`..${sep}`);
 
-if (!isInsideMigrationsDir || !absPath.toLowerCase().endsWith(".sql")) {
+if (!isInsideMigrationsDir || !absLower.endsWith(".sql")) {
   process.exit(0);
 }
 
