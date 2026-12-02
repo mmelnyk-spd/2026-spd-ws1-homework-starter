@@ -1,3 +1,8 @@
+---
+name: add-api-endpoint
+description: Step-by-step procedure for adding a new Next.js API route with tests and validation
+---
+
 <!-- owner: @mmelnyk-spd · why: standardise how new API routes are added so every endpoint has tests and validation · review-by: 2027-05-25 -->
 
 # Add API endpoint

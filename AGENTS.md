@@ -14,7 +14,7 @@ Next.js 16, React 19, SQLite (node:sqlite), Vitest. Node ≥ 22.13.
 ## Hard rules
 
 1. **Never edit applied migrations** in `db/migrations/`. Create a new migration file instead.
-2. **Every API route** must have a corresponding test in the same directory or `lib/`.
+2. **Every new API route** must include a corresponding test in the same directory or `lib/`.
 3. **No `console.log`** in committed code — use proper error handling.
 4. **No secrets** in source — use environment variables.
 5. **Immutable data** — return new objects, never mutate arguments.
