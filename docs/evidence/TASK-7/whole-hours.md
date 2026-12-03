@@ -1,7 +1,7 @@
 # Evidence — TASK-7 whole-hours
 
-- Revision: `bbcb4bb`
-- Ran: 2026-12-02 19:34 UTC, macOS, Node 22
+- Revision: `bbcb4bb5b028397df24ddca42bdd0d55dce4d241`
+- Ran: 2026-12-03T11:14:11Z, macOS, Node 22
 - Who ran it: Claude Code (claude-opus-4-6), driven by @mmelnyk-spd
 
 ## `npm test`
@@ -14,10 +14,10 @@
  RUN  v5.1.0 /Users/mmelnyk/projects/2026-spd-ws1-homework-starter
 
 
- Test Files  1 passed (1)
-      Tests  12 passed (12)
-   Start at  19:34:58
-   Duration  150ms (tests 50%, import 26%, transform 15%, worker 10%)
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  12:12:52
+   Duration  202ms (tests 59%, import 23%, transform 10%, worker 8%)
 ```
 
 Exit code: 0
@@ -30,6 +30,13 @@ Exit code: 0
 ```
 
 Exit code: 0
+
+## Test breakdown
+
+| File | Tests | Coverage |
+|------|-------|----------|
+| `lib/tasks.test.ts` | 12 unit tests (validation, boundaries, state transitions) | `createTask`, `moveTask` logic |
+| `app/api/tasks/route.test.ts` | 4 route tests (201/422 status codes via POST) | AC 2 — HTTP layer |
 
 ## Not verified
 

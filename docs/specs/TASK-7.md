@@ -46,8 +46,9 @@ POST /api/tasks  { title: "Demo" }
 
 ## Decisions
 
-- Validation happens in the API route handler, before database insert.
+- Validation happens in `createTask` (`lib/tasks.ts`), before database insert. The route handler catches the thrown `RuleViolation` and maps it to HTTP 422.
 - String numbers like `"3"` are rejected (not coerced) — the ticket explicitly lists `"3"` as rejected.
+- `null`, `NaN`, `Infinity`, and `2.0` (float that equals integer): `null`/omitted is allowed (stored as `null`); `NaN` and `Infinity` fail `typeof === 'number'` or `Number.isInteger` and are rejected; `2.0` passes `Number.isInteger(2.0) === true` and is accepted as `2`.
 - The error message is exact: `estimateHours must be a whole number 1..40` (matches ticket).
 
 ## Spec author
